@@ -21,6 +21,8 @@ export default function App() {
   const [month, setMonth] = useState(today.getFullYear() === 2027 ? today.getMonth() : 0)
   const [selected, setSelected] = useState(null)
   const [notes, setNotes] = useState(loadNotes)
+  const [done, setDone] = useState({})
+  const toggle = (key) => setDone({ ...done, [key]: !done[key] })
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(notes))
@@ -37,6 +39,7 @@ export default function App() {
   const button = 'rounded-full bg-[#1d2150] px-4 py-2 text-white disabled:opacity-30'
 
   return (
+    
     <main className="mx-auto max-w-2xl p-4">
       <header className="mb-4 flex items-center justify-between">
         <button className={button} onClick={() => changeMonth(-1)} disabled={month === 0}>Previous</button>
@@ -77,6 +80,16 @@ export default function App() {
       ) : (
         <p className="mt-4">Pick a day to add a note.</p>
       )}
+      {selected && (
+  <label className="mt-3 flex items-center gap-2">
+    <input
+      type="checkbox"
+      checked={!!done[selected]}
+      onChange={() => toggle(selected)}
+    />
+    Read today
+  </label>
+)}
     </main>
   )
 }
