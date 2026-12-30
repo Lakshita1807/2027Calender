@@ -21,7 +21,17 @@ export default function App() {
   const [month, setMonth] = useState(today.getFullYear() === 2027 ? today.getMonth() : 0)
   const [selected, setSelected] = useState(null)
   const [notes, setNotes] = useState(loadNotes)
-  const [done, setDone] = useState({})
+  const [done, setDone] = useState(() => {
+  try {
+    return JSON.parse(localStorage.getItem('calendar-2027-habit')) || {}
+  } catch {
+    return {}
+  }
+})
+
+useEffect(() => {
+  localStorage.setItem('calendar-2027-habit', JSON.stringify(done))
+}, [done])
   const toggle = (key) => setDone({ ...done, [key]: !done[key] })
 
   useEffect(() => {
