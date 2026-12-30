@@ -71,7 +71,7 @@ useEffect(() => {
               className={`aspect-square rounded-lg ${selected === key ? 'bg-[#ff6f91] text-white' : 'bg-white hover:bg-[#d9defa]'} ${isToday ? 'ring-2 ring-[#1d2150]' : ''}`}
             >
               {i + 1}
-              <span className="block h-2 text-xs leading-none">{notes[key] ? '●' : ''}</span>
+              <span className="block h-2 text-xs leading-none">{notes[key] ? '●' : ''}{done[key] ? '✓' : ''}</span>
             </button>
           )
         })}
